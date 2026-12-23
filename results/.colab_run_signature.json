@@ -1,0 +1,15 @@
+{
+  "session": "e3af620addd2",
+  "device": "cuda",
+  "hardware": "Tesla T4",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "threads": 2,
+  "input_sha256": {
+    "code/detect.py": "f7450074a12b3ab37b1b0687da6e5b21298f4c22df38fb1e36dc85598bf886c5",
+    "code/_provided/detectors.py": "8c0eeeff05466c7baf807bc24a7d050e9d27296728b5d2ff2dca9621af606072",
+    "code/_provided/runner.py": "385ce7090edb1392a0c138f939922208bcea31d21e9744f86c4554c55c62b7ad",
+    "data/coco_subset/instances_subset.json": "89c6f97250f8ece750792e0d3a0862eb4a9bc99ed005f66bcd360366a8fa9630",
+    "data/coco_subset/images_manifest.json": "3ac1bcd855302355ca26685d855573d6844b460b6627a4bc9698669ae896553d"
+  }
+}

@@ -1,0 +1,2 @@
+detector,median_seconds_per_image,mean_seconds_per_image,device,threads,images,processor,raw_boxes,torch
+SSDlite,0.0413,0.0421,cpu,2,500,x86_64,56053,2.13.0+cpu

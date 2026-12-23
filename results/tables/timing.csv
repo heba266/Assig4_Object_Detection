@@ -1,0 +1,4 @@
+detector,median_seconds_per_image,mean_seconds_per_image,device,threads,images,processor,raw_boxes,torch
+Faster R-CNN,0.1106,0.1102,cuda,2,500,Tesla T4,112648,2.11.0+cu128
+RetinaNet,0.1373,0.1367,cuda,2,500,Tesla T4,510927,2.11.0+cu128
+SSDlite,0.0289,0.0313,cuda,2,500,Tesla T4,56053,2.11.0+cu128
