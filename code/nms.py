@@ -33,6 +33,15 @@ def nms(boxes, scores, threshold):
     scores = np.asarray(scores, dtype=np.float64).reshape(-1)
     keep = []
     # STUDENT BEGIN 2.3
-    raise NotImplementedError("TODO 2.3: implement nms. See its docstring and the handout.")
+    order = np.argsort(-scores, kind="stable")
+
+    while order.size > 0:
+        current = order[0]
+        keep.append(current)
+        remaining = order[1:]
+
+        overlaps = iou(boxes[current], boxes[remaining])
+        order = remaining[overlaps <= threshold]
+    #raise NotImplementedError("TODO 2.3: implement nms. See its docstring and the handout.")
     # STUDENT END 2.3
     return np.asarray(keep, dtype=int)
