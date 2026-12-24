@@ -48,6 +48,22 @@ def match(det_boxes, det_scores, det_images, gt_boxes, gt_images, iou_threshold=
     gt_images = np.asarray(gt_images).reshape(-1)
     correct = np.zeros(len(det_boxes), dtype=bool)
     # STUDENT BEGIN 3.1
-    raise NotImplementedError("TODO 3.1: implement match. See its docstring and the handout.")
+    taken = np.zeros(len(gt_boxes), dtype=bool)
+    order = np.argsort(-det_scores, kind="stable")
+
+    for d in order:
+        candidates = np.flatnonzero(gt_images == det_images[d])
+        if candidates.size == 0:
+            continue
+
+        overlaps = np.asarray(iou(det_boxes[d:d + 1], gt_boxes[candidates])).reshape(-1)
+
+        best = np.argmax(overlaps)
+        g = candidates[best]
+
+        if overlaps[best] > iou_threshold and not taken[g]:
+            correct[d] = True
+            taken[g] = True
+    #raise NotImplementedError("TODO 3.1: implement match. See its docstring and the handout.")
     # STUDENT END 3.1
     return correct
