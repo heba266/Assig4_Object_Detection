@@ -32,5 +32,16 @@ def error_kind(box, own_boxes, other_boxes):
     own_boxes = np.asarray(own_boxes, dtype=np.float64).reshape(-1, 4)
     other_boxes = np.asarray(other_boxes, dtype=np.float64).reshape(-1, 4)
     # STUDENT BEGIN 4.1
-    raise NotImplementedError("TODO 4.1: implement error_kind. See its docstring and the handout.")
+    # Best overlap with each group of true boxes; 0 if the group is empty.
+    best_own = iou(box, own_boxes).max(initial=0.0)
+    best_other = iou(box, other_boxes).max(initial=0.0)
+
+    # The order matters: the first type that applies wins.
+    if best_own > 0.5:
+        return "duplicate"
+    if best_own > 0.1:
+        return "loc"
+    if best_other > 0.1:
+        return "confused"
+    return "background"
     # STUDENT END 4.1

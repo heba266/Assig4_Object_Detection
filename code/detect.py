@@ -33,14 +33,23 @@ def run_detector(model, preprocess, images):
     """
     detections, seconds = [], []
     # STUDENT BEGIN 1.1
+    # Use the device the model is on (CPU, or GPU with --device cuda).
+    param = next(iter(model.parameters()), None) if hasattr(model, "parameters") else None
+    device = param.device if param is not None else torch.device("cpu")
+
     with torch.no_grad():
         for image_id, path in images:
             # Prepare the image before starting the timer.
             with Image.open(path) as image:
-                input_tensor = preprocess(image.convert("RGB"))
+                input_tensor = preprocess(image.convert("RGB")).to(device)
 
+            # GPU work is asynchronous: wait for it so the time is accurate.
+            if device.type == "cuda":
+                torch.cuda.synchronize()
             start = time.perf_counter()
             outputs = model([input_tensor])
+            if device.type == "cuda":
+                torch.cuda.synchronize()
             seconds.append(time.perf_counter() - start)
 
             prediction = outputs[0]
